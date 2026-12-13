@@ -53,7 +53,15 @@ export function Nav() {
       </div>
       {open && (
         <nav aria-label="Main" className="flex h-[calc(100dvh-var(--nav-h))] flex-col justify-end gap-1 bg-bg px-[var(--gutter)] pb-10 md:hidden">
-          {LINKS.map(([to, label]) => <NavLink key={to} to={to} className="display py-2 text-[52px]">{label}</NavLink>)}
+          {LINKS.map(([to, label]) => (
+            // Closes on click as well, because choosing the page you are on does not change the path.
+            <NavLink key={to} to={to} onClick={() => setOpen(false)} className="group display py-2 text-[52px] text-ink-2 transition-colors duration-200 hover:text-ink focus-visible:text-ink active:text-ink aria-[current=page]:text-ink">
+              <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-3 group-focus-visible:translate-x-3 group-active:translate-x-3 group-aria-[current=page]:translate-x-0 motion-reduce:transform-none">
+                {label}
+                <Mark className="mt-1.5 h-[5px] origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 group-active:scale-x-100 group-aria-[current=page]:scale-x-100 motion-reduce:transition-none" />
+              </span>
+            </NavLink>
+          ))}
         </nav>
       )}
     </header>
