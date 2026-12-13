@@ -1,0 +1,170 @@
+[
+ {
+  "id": "436535",
+  "src": "/works/436535.jpg",
+  "title": "Wheat Field with Cypresses",
+  "artist": "Vincent van Gogh",
+  "date": "1889",
+  "url": "https://www.metmuseum.org/art/collection/search/436535",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "colors": [
+   {
+    "hex": "#203e2c",
+    "weight": 0.0851
+   },
+   {
+    "hex": "#4f6e3c",
+    "weight": 0.1161
+   },
+   {
+    "hex": "#756f34",
+    "weight": 0.1036
+   },
+   {
+    "hex": "#6689a8",
+    "weight": 0.2033
+   },
+   {
+    "hex": "#a1863c",
+    "weight": 0.169
+   },
+   {
+    "hex": "#729a8f",
+    "weight": 0.1571
+   },
+   {
+    "hex": "#bcb69c",
+    "weight": 0.1658
+   }
+  ]
+ },
+ {
+  "id": "438822",
+  "src": "/works/438822.jpg",
+  "title": "The Repast of the Lion",
+  "artist": "Henri Rousseau (le Douanier)",
+  "date": "ca. 1907",
+  "url": "https://www.metmuseum.org/art/collection/search/438822",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "colors": [
+   {
+    "hex": "#0f2f4e",
+    "weight": 0.057
+   },
+   {
+    "hex": "#223333",
+    "weight": 0.2247
+   },
+   {
+    "hex": "#584334",
+    "weight": 0.0642
+   },
+   {
+    "hex": "#415352",
+    "weight": 0.2267
+   },
+   {
+    "hex": "#8b6632",
+    "weight": 0.1071
+   },
+   {
+    "hex": "#69777a",
+    "weight": 0.1119
+   },
+   {
+    "hex": "#7e98ae",
+    "weight": 0.2082
+   }
+  ]
+ },
+ {
+  "id": "10945",
+  "src": "/works/10945.jpg",
+  "title": "Isola Bella in Lago Maggiore",
+  "artist": "Sanford Robinson Gifford",
+  "date": "1871",
+  "url": "https://www.metmuseum.org/art/collection/search/10945",
+  "focus": [
+   0.5,
+   0.6
+  ],
+  "colors": [
+   {
+    "hex": "#5e2b16",
+    "weight": 0.1956
+   },
+   {
+    "hex": "#7e593c",
+    "weight": 0.1028
+   },
+   {
+    "hex": "#9e5d22",
+    "weight": 0.03
+   },
+   {
+    "hex": "#b57948",
+    "weight": 0.2355
+   },
+   {
+    "hex": "#b58f63",
+    "weight": 0.2322
+   },
+   {
+    "hex": "#d18e46",
+    "weight": 0.1331
+   },
+   {
+    "hex": "#e6ab5e",
+    "weight": 0.0708
+   }
+  ]
+ },
+ {
+  "id": "437853",
+  "src": "/works/437853.jpg",
+  "title": "Venice, from the Porch of Madonna della Salute",
+  "artist": "Joseph Mallord William Turner",
+  "date": "ca. 1835",
+  "url": "https://www.metmuseum.org/art/collection/search/437853",
+  "focus": [
+   0.5,
+   0.62
+  ],
+  "colors": [
+   {
+    "hex": "#1f2017",
+    "weight": 0.0553
+   },
+   {
+    "hex": "#6f3b1f",
+    "weight": 0.0425
+   },
+   {
+    "hex": "#767c4a",
+    "weight": 0.1011
+   },
+   {
+    "hex": "#a49e71",
+    "weight": 0.1422
+   },
+   {
+    "hex": "#80aecf",
+    "weight": 0.1336
+   },
+   {
+    "hex": "#d2bc8d",
+    "weight": 0.1962
+   },
+   {
+    "hex": "#e6e3d5",
+    "weight": 0.3291
+   }
+  ]
+ }
+]

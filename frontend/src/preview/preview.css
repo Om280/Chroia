@@ -1,0 +1,54 @@
+/* The previews read every colour from these properties. Registering them as colours lets the root ease them,
+   so fills, gradients and mixed tints all move together instead of each element easing on its own. */
+@property --p-bg { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-surface { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-text { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-muted { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-primary { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-on-primary { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-accent { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-on-accent { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-border { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-primary-ink { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-accent-ink { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-s1 { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-s2 { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-s3 { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-s4 { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-s5 { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-s6 { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-a1 { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-a2 { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-a3 { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-a4 { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-a5 { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-a6 { syntax: '<color>'; inherits: true; initial-value: #808080; }
+
+@property --p-water { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-sun { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-land { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@property --p-hull { syntax: '<color>'; inherits: true; initial-value: #808080; }
+@layer components {
+  .pv { transition: --p-water 420ms, --p-sun 420ms, --p-land 420ms, --p-hull 420ms, --p-bg 420ms, --p-surface 420ms, --p-text 420ms, --p-muted 420ms, --p-primary 420ms, --p-on-primary 420ms, --p-accent 420ms, --p-on-accent 420ms, --p-border 420ms, --p-primary-ink 420ms, --p-accent-ink 420ms, --p-s1 420ms, --p-s2 420ms, --p-s3 420ms, --p-s4 420ms, --p-s5 420ms, --p-s6 420ms, --p-a1 420ms, --p-a2 420ms, --p-a3 420ms, --p-a4 420ms, --p-a5 420ms, --p-a6 420ms; transition-timing-function: var(--ease-out); background: var(--p-bg); color: var(--p-text); container-type: inline-size; position: relative; isolation: isolate; }
+  /* Follow the hand with no easing while a slider is held, and cut straight over when a wave is doing the change. */
+  :root[data-live] .pv, .pv.pv-cut { transition: none; }
+  .pv-old, .pv-old *, .pv-old ::before, .pv-old ::after { transition: none !important; animation: none !important; }
+  .pv :focus-visible { outline-color: currentColor; }
+  .pv ::selection { background: var(--p-accent); color: var(--p-on-accent); }
+  .pv button, .pv summary { transition: background-color 160ms, color 160ms, opacity 160ms, box-shadow 160ms, transform 160ms var(--ease-out); }
+  .pv button:active:not(:disabled) { transform: scale(0.98); }
+  .pv-serif { font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; }
+}
+
+/* spring.glide and spring.heavy from lib/motion.ts, sampled, for marks too many to animate one by one in script. */
+:root {
+  --spring-glide: linear(0, 0.122, 0.363, 0.604, 0.794, 0.921, 0.993, 1.026, 1.035, 1.031, 1.023, 1.014, 1.008, 1.003, 1, 0.999, 0.999, 0.999, 0.999, 0.999, 1);
+  --spring-heavy: linear(0, 0.075, 0.24, 0.433, 0.614, 0.764, 0.877, 0.955, 1.003, 1.028, 1.038, 1.039, 1.034, 1.026, 1.019, 1.012, 1.007, 1.003, 1.001, 0.999, 0.999, 0.998, 0.999, 0.999, 1);
+}
+@keyframes pv-pop { from { transform: scale(0); } }
+.pv-pop { transform-box: fill-box; transform-origin: center; animation: pv-pop 750ms var(--spring-glide) both; }
+.pv details { interpolate-size: allow-keywords; }
+.pv details::details-content { block-size: 0; overflow: clip; transition: block-size 620ms var(--spring-glide), content-visibility 620ms allow-discrete; }
+.pv details[open]::details-content { block-size: auto; }
+@media (prefers-reduced-motion: reduce) { .pv-pop { animation: none; } .pv details::details-content { transition: none; } }
+[inert] .pv-pop { animation: none; }

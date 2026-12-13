@@ -1,0 +1,16 @@
+.toolchain/
+.venv/
+node_modules/
+dist/
+target/
+__pycache__/
+.pytest_cache/
+*.pyd
+*.db
+*.db-*
+backend/data/
+.env
+.env.*
+!.env.example
+.claude/
+*.tsbuildinfo
