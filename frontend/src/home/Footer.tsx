@@ -1,10 +1,16 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import { Pigment } from '@/gl/Pigment'
-import { works, type Work } from './works'
+import { works } from './works'
+
+/** The name's own paint: deep blue to sky, then pale gold to bronze. Neighbours blend, so the pale gold keeps blue and gold from meeting as green. */
+const BLUE_GOLD = [
+  { hex: '#14306E', weight: 0.2 }, { hex: '#1F56B0', weight: 0.24 }, { hex: '#6FA3E0', weight: 0.14 },
+  { hex: '#F6E3B0', weight: 0.08 }, { hex: '#E2AC3F', weight: 0.22 }, { hex: '#A86F1A', weight: 0.12 },
+]
 
 /** Paint moves behind a black sheet; the wordmark is cut out of it. Letters open along the width axis with spring weight. */
-export function Footer({ work }: { work: Work }) {
+export function Footer() {
   const word = useRef<HTMLParagraphElement>(null)
   useEffect(() => {
     if (!matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return
@@ -41,7 +47,7 @@ export function Footer({ work }: { work: Work }) {
   return (
     <footer className="bg-black text-white">
       <div className="relative isolate overflow-hidden">
-        <Pigment colors={[...work.colors].sort((a, b) => parseInt(b.hex.slice(3, 5), 16) - parseInt(a.hex.slice(3, 5), 16))} scale={2.1} speed={2.2} className="absolute inset-0 size-full" />
+        <Pigment colors={BLUE_GOLD} detail={0.85} scale={2.1} speed={2.2} className="absolute inset-x-0 bottom-0 top-[14vh] h-[calc(100%-14vh)] w-full" />
         <p ref={word} aria-hidden className="relative flex select-none justify-between bg-black px-[var(--gutter)] pb-[3vh] pt-[14vh] text-[clamp(84px,26vw,560px)] font-[760] leading-[0.82] tracking-[-0.05em] text-white mix-blend-multiply">
           {[...'Chroia'].map((l, i) => <span key={i}>{l}</span>)}
         </p>

@@ -58,16 +58,18 @@ export interface PigmentProps {
   /** Larger = finer marbling. */
   scale?: number
   speed?: number
+  /** Share of the screen's resolution to draw at. Higher is sharper and slower. */
+  detail?: number
   /** Pull the left side towards this colour by `calm` (0..1) so text stays readable. */
   ground?: string
   calm?: number
   className?: string
 }
 
-export function Pigment({ colors, scale = 1.5, speed = 1, ground, calm = 0, className }: PigmentProps) {
+export function Pigment({ colors, scale = 1.5, speed = 1, detail = 0.7, ground, calm = 0, className }: PigmentProps) {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const props = useRef({ colors, scale, speed, ground, calm })
-  props.current = { colors, scale, speed, ground, calm }
+  const props = useRef({ colors, scale, speed, detail, ground, calm })
+  props.current = { colors, scale, speed, detail, ground, calm }
   const wake = useRef(() => {})
   useEffect(() => wake.current(), [colors, ground, calm])
 
@@ -116,7 +118,7 @@ export function Pigment({ colors, scale = 1.5, speed = 1, ground, calm = 0, clas
     let calmNow = props.current.calm
 
     const size = () => {
-      const k = Math.min(devicePixelRatio || 1, 1.5) * 0.7
+      const k = Math.min(devicePixelRatio || 1, 1.5) * props.current.detail
       el.width = Math.max(2, Math.round(el.clientWidth * k))
       el.height = Math.max(2, Math.round(el.clientHeight * k))
       gl.viewport(0, 0, el.width, el.height)

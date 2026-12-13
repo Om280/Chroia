@@ -19,7 +19,7 @@ export function Home() {
       <Ways work={work} />
       <Suspense fallback={<div className="h-[1200px]" />}><Applied work={work} index={index} onPick={setIndex} /></Suspense>
       <Sight work={work} />
-      <Footer work={work} />
+      <Footer />
     </>
   )
 }
