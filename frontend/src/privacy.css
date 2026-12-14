@@ -1,0 +1,14 @@
+@import '@fontsource-variable/mona-sans/standard.css';
+@import './styles.css';
+
+.privacy { max-width: 680px; margin-inline: auto; padding: 28px var(--gutter) 96px; font-size: 16px; line-height: 1.6; overflow-wrap: break-word; }
+.privacy h1 { margin: 56px 0 20px; font-size: clamp(38px, 8vw, 64px); font-stretch: 118%; font-weight: 560; letter-spacing: -0.045em; line-height: 1; text-wrap: balance; }
+.privacy h2 { margin: 48px 0 12px; font-size: 24px; font-stretch: 108%; font-weight: 560; letter-spacing: -0.025em; line-height: 1.2; }
+.privacy p { margin-block: 14px; }
+.privacy ul { margin-block: 14px; padding-left: 20px; list-style: disc; }
+.privacy li { margin-block: 8px; }
+.privacy strong, .privacy dt { font-weight: 620; }
+.privacy code { font-family: ui-monospace, monospace; font-size: 0.9em; }
+.privacy a { text-decoration: underline; text-underline-offset: 3px; }
+.privacy dl > div { padding-block: 12px; border-top: 1px solid var(--line); }
+@media (min-width: 600px) { .privacy dl > div { display: grid; grid-template-columns: 200px 1fr; gap: 24px; } }

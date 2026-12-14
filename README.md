@@ -60,7 +60,7 @@ What Pinterest itself limits (checked against its documentation on 12 December 2
 
 Moods are interpreted by a built-in lexicon, with no network. With `ANTHROPIC_API_KEY` set, a switch on the Mood page lets Claude read the sentence instead. It returns the same structured brief, never colours, and any failure falls back to the lexicon.
 
-What CHROIA stores and sends is described in [PRIVACY.md](PRIVACY.md).
+What CHROIA stores and sends is described in the [privacy policy](https://chroia.vercel.app/privacy.html).
 
 ## Put it online
 

@@ -6,6 +6,7 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  build: { rolldownOptions: { input: ['index.html', 'privacy.html'] } },
   server: {
     port: 5173,
     strictPort: true,

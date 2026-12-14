@@ -55,7 +55,7 @@ export function Footer() {
       <div className="flex flex-wrap items-end justify-between gap-8 px-[var(--gutter)] pb-8 pt-[5vh]">
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-[16px]">
           {[['/mood', 'Mood'], ['/inspiration', 'Inspiration'], ['/studio', 'Studio'], ['/dna', 'DNA'], ['/library', 'Library']].map(([to, l]) => <Link key={to} to={to!} className="py-2 underline-offset-4 hover:underline">{l}</Link>)}
-          <a href="https://github.com/Om280/Chroia/blob/main/PRIVACY.md" target="_blank" rel="noreferrer" className="py-2 underline-offset-4 hover:underline">Privacy</a>
+          <a href="/privacy.html" className="py-2 underline-offset-4 hover:underline">Privacy</a>
         </nav>
         <p className="max-w-[70ch] text-[13px] leading-[1.5] text-white/70">
           Pictures from The Met’s open access collection (CC0): {works.map((w, i) => <span key={w.id}>{i > 0 && ', '}<a href={w.url} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-white">{w.title}</a> by {w.artist}</span>)}.
