@@ -5,7 +5,7 @@
 | Part | Language | Does |
 |---|---|---|
 | `engine/` | Rust (PyO3) | Decoding, sampling, clustering, palette composition, harmony, contrast, colour distance, vision simulation |
-| `backend/` | Python (FastAPI) | API, mood interpretation, Pinterest OAuth and API, sessions, SQLite storage |
+| `backend/` | Python (FastAPI) | API, mood interpretation, Pinterest OAuth and API, sessions, storage (SQLite, or Postgres when hosted) |
 | `frontend/` | TypeScript (React, Vite) | Studio, previews, gradients, inspiration gallery, library |
 
 The interfaces between them are in [docs/CONTRACTS.md](docs/CONTRACTS.md). Interface rules are in [docs/DESIGN.md](docs/DESIGN.md).
@@ -61,6 +61,23 @@ What Pinterest itself limits (checked against its documentation on 12 December 2
 Moods are interpreted by a built-in lexicon, with no network. With `ANTHROPIC_API_KEY` set, a switch on the Mood page lets Claude read the sentence instead. It returns the same structured brief, never colours, and any failure falls back to the lexicon.
 
 What CHROIA stores and sends is described in [PRIVACY.md](PRIVACY.md).
+
+## Put it online
+
+`vercel.json` runs CHROIA on Vercel with a Postgres database, both on free plans. Vercel's free plan is for personal, non-commercial use.
+
+1. Import the repository at <https://vercel.com/new>. Leave the build settings as they are.
+2. Add two environment variables for Production:
+   - `CHROIA_DATABASE_URL`: the database's pooled connection string.
+   - `CHROIA_SECRET_KEY`: a long random text that stays the same. Changing it disconnects everyone's Pinterest.
+3. Deploy. CHROIA creates its tables on first start. The other settings follow from the address Vercel gives the project.
+4. In the project's Firewall, add a rate limit for paths that start with `/api/`, for example 100 requests a minute per IP address.
+
+For Pinterest, also set `CHROIA_PINTEREST_CLIENT_ID` and `CHROIA_PINTEREST_CLIENT_SECRET`, and register `https://<your address>/api/pinterest/callback` as the redirect URI.
+
+Vercel installs the engine from `engine/wheels`. After changing `engine/`, run `powershell -ExecutionPolicy Bypass -File scripts\wheel.ps1` and commit the new file. To run the backend tests against Postgres, set `CHROIA_TEST_DATABASE_URL` to a throwaway database.
+
+Sessions nobody has used for 180 days are deleted whenever the server starts.
 
 ## Notes
 

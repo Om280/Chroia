@@ -1,0 +1,11 @@
+# For Vercel only. Local setup uses backend/pyproject.toml, which lists the same packages.
+fastapi>=0.115
+pydantic>=2.9
+pydantic-settings>=2.4
+httpx>=0.27
+cryptography>=43
+python-multipart>=0.0.12
+anthropic>=2.20
+psycopg[binary,pool]>=3.2
+# The Rust engine. Rebuild it with scripts/wheel.ps1 after changing engine/.
+./engine/wheels/chroia_engine-0.1.0-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl

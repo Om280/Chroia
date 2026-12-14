@@ -1,5 +1,6 @@
 import io
 import json
+import os
 
 import pytest
 from fastapi.testclient import TestClient
@@ -44,7 +45,8 @@ def settings(tmp_path, monkeypatch):
     (samples / "manifest.json").write_text(json.dumps({"boards": [
         {"id": "b1", "name": "Harbour", "description": "Boats", "pins": pins}, {"id": "b2", "name": "Empty", "description": "", "pins": []}]}))
     return Settings(_env_file=None, data_dir=tmp_path / "data", allowed_hosts="testserver", sample_dir=samples,
-                    frontend_dist=tmp_path / "dist", secret_key="test-secret", pinterest_mode="sample")
+                    frontend_dist=tmp_path / "dist", secret_key="test-secret", pinterest_mode="sample",
+                    database_url=os.environ.get("CHROIA_TEST_DATABASE_URL"))  # never a database people use
 
 
 @pytest.fixture

@@ -194,6 +194,19 @@ def test_failed_refresh(connected, api):
     assert oauth(connected).load(sid(connected)) is None
 
 
+def test_losing_a_refresh_race_to_another_server_keeps_the_connection(connected, api):
+    auth, me = oauth(connected), sid(connected)
+
+    def beaten(_):
+        auth._save(me, Tokens("acc-9", "ref-9", time.time() + 3600))  # the other server was faster, which voids ref-1
+        return httpx.Response(400)
+
+    api.get(f"{API}/boards").mock(side_effect=[httpx.Response(401), httpx.Response(200, json={"items": [], "bookmark": None})])
+    api.post(f"{API}/oauth/token").mock(side_effect=beaten)
+    assert connected.get("/api/pinterest/boards").status_code == 200
+    assert auth.load(me).access == "acc-9"
+
+
 def test_rate_limit(connected, api):
     route = api.get(f"{API}/boards").mock(side_effect=[
         httpx.Response(429, headers={"x-ratelimit-reset": "0"}), httpx.Response(200, json={"items": []})])

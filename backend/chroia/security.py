@@ -66,6 +66,8 @@ def ensure_session(request: Request, response: Response, repo: Repository, setti
     if not cookie or not repo.session_exists(digest(cookie)):
         cookie = secrets.token_urlsafe(32)
         repo.create_session(digest(cookie))
+    else:
+        repo.touch_session(digest(cookie))
     response.set_cookie(COOKIE, cookie, max_age=365 * 86400, httponly=True, samesite="lax",
                         secure=settings.production, path="/")
     return digest(cookie), csrf_token(cookie)

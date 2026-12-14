@@ -85,7 +85,7 @@ def test_production_cookie_is_secure(settings):
 
 # images
 
-def test_image_source(client, settings):
+def test_image_source(client):
     r = upload(client, picture("#1d2b4f", "#d9a441", "#f3e8cf"), "C:\\pics\\rainy_evening<b>.JPG", count=4)
     assert r.status_code == 200, r.text
     s = r.json()
@@ -95,10 +95,8 @@ def test_image_source(client, settings):
     assert "scene" not in s and "thumb" not in s
     thumb = client.get(s["thumb_url"])
     assert thumb.headers["content-type"] == "image/jpeg" and thumb.content[:2] == b"\xff\xd8"
-    files = list((settings.data_dir / "thumbs").iterdir())
-    assert len(files) == 1 and "rainy" not in files[0].name
     assert client.delete(f"/api/sources/{s['id']}").status_code == 204
-    assert not list((settings.data_dir / "thumbs").iterdir())
+    error(client.get(s["thumb_url"]), 404, "not_found")
     error(client.get(f"/api/sources/{s['id']}"), 404, "not_found")
 
 
@@ -112,7 +110,7 @@ def test_other_formats(client, fmt):
     assert upload(client, picture("#1d2b4f", "#d9a441", fmt=fmt)).status_code == 200
 
 
-def test_bad_uploads(client, settings):
+def test_bad_uploads(client):
     def chunk(kind, body):
         return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
 
@@ -131,7 +129,7 @@ def test_bad_uploads(client, settings):
     assert "transparent" in error(upload(client, clear.getvalue()), 422, "unreadable_image")["message"]
     error(client.post("/api/sources/image", data={"count": 3}), 422, "invalid_request")
     error(upload(client, picture("#123456"), count=40), 422, "invalid_request")
-    assert not (settings.data_dir / "thumbs").exists()
+    assert client.get("/api/sources").json()["items"] == []
 
 
 # vibe, compose, history

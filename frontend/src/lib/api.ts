@@ -24,17 +24,17 @@ async function send<T>(method: string, path: string, body?: unknown, signal?: Ab
     res = await fetch(`/api${path}`, { method, headers, signal, credentials: 'same-origin', body: body === undefined ? undefined : form ? body : JSON.stringify(body) })
   } catch (e) {
     if (e instanceof DOMException && e.name === 'AbortError') throw e
-    throw new ApiError('offline', 'CHROIA can’t reach its engine. Check that the backend is running, then try again.', 0)
+    throw new ApiError('offline', 'CHROIA can’t be reached. Check your connection, then try again.', 0)
   }
   if (res.status === 204) return undefined as T
   const data = await res.json().catch(() => null)
   if (res.ok) return data as T
-  const err = data?.error
+  const err = data?.error ?? (res.status === 413 ? { code: 'file_too_large', message: 'That image is too large to upload. Save it as a JPEG and try again.' } : undefined)
   if (err?.code === 'csrf_failed' && !retried) {
     await getSession(true)
     return send(method, path, body, signal, true)
   }
-  throw new ApiError(err?.code ?? 'offline', err?.message ?? 'CHROIA’s engine didn’t answer. Check that the backend is running, then try again.', res.status, err?.detail)
+  throw new ApiError(err?.code ?? 'offline', err?.message ?? 'CHROIA didn’t answer. Wait a moment, then try again.', res.status, err?.detail)
 }
 
 const q = (params: Record<string, string | number | null | undefined>) => {

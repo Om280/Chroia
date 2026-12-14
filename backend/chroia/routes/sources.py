@@ -1,7 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, File, Form, Query, Request, UploadFile
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, File, Form, Query, Request, Response, UploadFile
 
 from .. import sources
 from ..errors import ApiError, not_found
@@ -21,10 +20,10 @@ def owned(repo, sid: str, id: str) -> dict:
 
 
 @router.post("/sources/image", response_model=Source)
-async def image(repo: Repo, settings: Config, sid: Session, file: Annotated[UploadFile, File()],
+async def image(repo: Repo, sid: Session, file: Annotated[UploadFile, File()],
                 count: Annotated[Count, Form()] = 6, fidelity: Annotated[Unit, Form()] = 1.0):
     data = await file.read(IMAGE_LIMIT + 1)
-    return sources.public(await sources.from_image(repo, settings, sid, data, file.filename, count, fidelity))
+    return sources.public(await sources.from_image(repo, sid, data, file.filename, count, fidelity))
 
 
 @router.post("/sources/vibe", response_model=Source)
@@ -57,20 +56,17 @@ def source(id: str, repo: Repo, sid: Session):
 
 
 @router.delete("/sources/{id}", status_code=204)
-def delete(id: str, repo: Repo, settings: Config, sid: Session) -> None:
-    found = owned(repo, sid, id)
-    repo.delete_source(sid, id)
-    if found["thumb"]:
-        (sources.thumbs(settings) / found["thumb"]).unlink(missing_ok=True)
+def delete(id: str, repo: Repo, sid: Session) -> None:
+    if not repo.delete_source(sid, id):
+        raise not_found("source")
 
 
 @router.get("/sources/{id}/thumb")
-def thumb(id: str, repo: Repo, settings: Config, sid: Session) -> FileResponse:
-    name = owned(repo, sid, id)["thumb"]
-    path = sources.thumbs(settings) / name if name else None
-    if path is None or not path.is_file():
+def thumb(id: str, repo: Repo, sid: Session) -> Response:
+    data = repo.thumb(sid, id)
+    if data is None:
         raise not_found("thumbnail")
-    return FileResponse(path, media_type="image/jpeg", headers={"cache-control": "private, max-age=86400"})
+    return Response(data, media_type="image/jpeg", headers={"cache-control": "private, max-age=86400"})
 
 
 @router.get("/vibe/presets")

@@ -21,6 +21,7 @@ class Settings(BaseSettings):
 
     env: Literal["development", "production"] = "development"
     data_dir: Path = BACKEND / "data"
+    database_url: SecretStr | None = None  # Postgres, for hosting; unset keeps everything in data_dir
     frontend_url: str = "http://localhost:5173"
     frontend_dist: Path = ROOT / "frontend" / "dist"
     allowed_hosts: str = "localhost,127.0.0.1,[::1]"
@@ -38,7 +39,7 @@ class Settings(BaseSettings):
 
     _saved_keys: AppKeys | None = None  # private, so it cannot be set from the environment
 
-    @field_validator("secret_key", "pinterest_client_id", "pinterest_client_secret", "anthropic_api_key", mode="before")
+    @field_validator("secret_key", "database_url", "pinterest_client_id", "pinterest_client_secret", "anthropic_api_key", mode="before")
     @classmethod
     def _blank_is_unset(cls, value):
         return value if not isinstance(value, str) or value.strip() else None

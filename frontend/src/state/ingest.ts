@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { api } from '@/lib/api'
 import type { Source } from '@/lib/types'
 import { toast, toastError } from '@/ui/toast'
+import { shrink } from '@/lib/shrink'
 import { useStudio } from './studio'
 
 /* The single door for turning anything into a palette: every entry point in the app goes through it. */
@@ -25,7 +26,7 @@ export async function ingestImage(file: File | undefined | null, go: (path: stri
   if (file.size > MAX) return toast(`That image is ${(file.size / 1048576).toFixed(0)} MB. The limit is 25 MB.`, { tone: 'error' })
   useIngest.setState({ stage: 'reading', preview: URL.createObjectURL(file), source: null })
   try {
-    const source = await api.image(file)
+    const source = await api.image(await shrink(file))
     useStudio.getState().openSource(source)
     useIngest.setState({ stage: 'composing', source })
     go('/studio')

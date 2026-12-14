@@ -173,6 +173,9 @@ class OAuth:
                 fresh = await self._token_call({"grant_type": "refresh_token", "refresh_token": tokens.refresh}, tokens)
             except ApiError as e:
                 if e.code == "pinterest_expired":
+                    newer = self.load(sid)  # another server process may have refreshed first, which voids our copy
+                    if newer and newer.access != tokens.access:
+                        return newer.access
                     self.repo.set_sealed_tokens(sid, None)
                 raise
             self._save(sid, fresh)

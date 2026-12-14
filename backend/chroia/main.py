@@ -15,7 +15,7 @@ from .pinterest.oauth import OAuth
 from .pinterest.sample import Sample
 from .routes import color, library, pinterest, session, sources
 from .security import DropQueryStrings, Guard, make_fernet
-from .storage import Repository
+from .storage import Postgres, Repository
 
 log = logging.getLogger("chroia")
 
@@ -28,7 +28,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         logging.getLogger("httpx").setLevel(logging.WARNING)  # its INFO lines contain Pinterest image URLs
         logging.getLogger("uvicorn.access").addFilter(DropQueryStrings())
         settings.data_dir.mkdir(parents=True, exist_ok=True)
-        repo = Repository(settings.data_dir / "chroia.db")
+        url = settings.database_url
+        repo = Postgres(url.get_secret_value()) if url else Repository(settings.data_dir / "chroia.db")
         mode, reason = settings.pinterest
         if mode == "unavailable" and settings.pinterest_client_id and reason:
             log.error("Pinterest disabled: %s", reason)

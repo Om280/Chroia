@@ -1,8 +1,6 @@
 """Turns an image, a description or a set of Pins into a stored source with takes, and recomposes it later."""
 import re
-import secrets
 import unicodedata
-from pathlib import Path
 
 from . import engine
 from .config import Settings
@@ -103,7 +101,7 @@ def _title(filename: str | None) -> str:
     return clean[:1].upper() + clean[1:] if clean else "Untitled image"
 
 
-async def from_image(repo: Repository, settings: Settings, sid: str, data: bytes, filename: str | None,
+async def from_image(repo: Repository, sid: str, data: bytes, filename: str | None,
                      count: int, fidelity: float) -> dict:
     if len(data) > IMAGE_LIMIT:
         raise ApiError(413, "file_too_large", "That image is larger than 25 MB. Export a smaller copy and try again.")
@@ -115,12 +113,8 @@ async def from_image(repo: Repository, settings: Settings, sid: str, data: bytes
     except ValueError as e:
         raise ApiError(422, "unreadable_image", _friendly(str(e))) from None
     takes = await engine.run(image_takes, analysis["clusters"], count, fidelity, 0, {}, False)
-    name = secrets.token_hex(16) + ".jpg"
-    folder = thumbs(settings)
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / name).write_bytes(thumb)
     return repo.add_source(sid, "image", _title(filename), {
-        "takes": [t.model_dump() for t in takes], "fidelity": fidelity, "count": count, "analysis": analysis}, name)
+        "takes": [t.model_dump() for t in takes], "fidelity": fidelity, "count": count, "analysis": analysis}, thumb)
 
 
 def _friendly(reason: str) -> str:
@@ -129,10 +123,6 @@ def _friendly(reason: str) -> str:
     if re.search(r"megapixel|too large|dimension|limit|pixels", reason, re.I):
         return "That image has too many pixels. The limit is 80 megapixels, so resize it and try again."
     return "That image looks damaged or incomplete. Open it in an editor, save a new copy and try again."
-
-
-def thumbs(settings: Settings) -> Path:
-    return settings.data_dir / "thumbs"
 
 
 # vibe
