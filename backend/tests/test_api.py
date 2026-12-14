@@ -243,6 +243,19 @@ def test_report_explains_with_real_numbers(client):
     assert client.post("/api/color/report", json={"colors": colors("#1d2b4f")}).json()["suggestions"] == []
 
 
+def test_report_gives_advice_that_fits_the_palette(client):
+    def why(*hexes, weights):
+        body = [{**c, "weight": w} for c, w in zip(colors(*hexes), weights)]
+        return " ".join(w["title"] + " " + w["body"] for w in client.post("/api/color/report", json={"colors": body}).json()["why"])
+    assert "33% of the area" in (text := why("#a1d3ad", "#daebf4", "#cdcfc9", "#677789", "#1a222a", "#9c678c", weights=(.33, .23, .17, .12, .09, .06)))
+    assert "puce 6%, so puce works as the accent" in text and "enough for body text" in text
+    assert "carries the pair and deep teal supports it" in why("#36856a", "#e1313f", "#08454c", weights=(.6, .3, .1))
+    assert "similar areas, 50% and 50%" in why("#a1d3ad", "#9c678c", weights=(0, 0))
+    faint = why("#8a8f94", "#9aa0a6", weights=(.5, .5))
+    assert "too low for text" in faint and "pair" in faint and "For text, pair" not in faint
+    assert why("#1d2b4f", weights=(1,))
+
+
 def test_suggestions_are_true_and_respect_locks(client):
     weak = ("#8a8f94", "#9aa0a6", "#8c9196", "#b0a090", "#7f9a70")
     r = client.post("/api/color/report", json={"colors": colors(*weak, locked=[1])}).json()

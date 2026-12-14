@@ -87,7 +87,7 @@ export function Hero({ work, index, onPick }: { work: Work; index: number; onPic
           </motion.div>
         </motion.div>
 
-        <motion.div style={{ opacity: titleOpacity }} className="absolute right-[var(--gutter)] top-[calc(var(--nav-h)+12px)] flex gap-1.5" inert={resolved} role="group" aria-label="Choose a picture">
+        <motion.div style={{ opacity: titleOpacity }} className="absolute right-[var(--gutter)] top-[calc(var(--nav-h)+12px)] grid grid-cols-4 gap-1.5 sm:flex" inert={resolved} role="group" aria-label="Choose a picture">
           {works.map((w, i) => (
             <button key={w.id} onClick={() => onPick(i)} aria-pressed={i === index} aria-label={`${w.title}, ${w.artist}`} title={`${w.title}, ${w.artist}`} className={`size-11 overflow-hidden transition-[outline-color,opacity] duration-150 outline-2 outline-offset-2 ${i === index ? 'outline-white' : 'opacity-80 outline-transparent hover:opacity-100'}`}>
               <img src={w.src.replace('.jpg', '-s.jpg')} alt="" className="size-full object-cover" />

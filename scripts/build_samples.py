@@ -16,7 +16,9 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://collectionapi.metmuseum.org/public/collection/v1/objects"
 TILES = [437379, 333990, 436947, 437881, 9317, 436819, 450428, 437654, 36937]  # the home page board panel
-WORKS = [(436535, (0.5, 0.45)), (438822, (0.5, 0.5)), (10945, (0.5, 0.6)), (437853, (0.5, 0.62))]
+WORKS = [(436535, (0.5, 0.45)), (438822, (0.5, 0.5)), (10945, (0.5, 0.6)), (437853, (0.5, 0.62)),
+         (45434, (0.4, 0.45)), (435809, (0.5, 0.6)), (437881, (0.5, 0.3)), (11417, (0.5, 0.45))]
+TITLES = {45434: "The Great Wave"}  # the museum's own title runs to a paragraph
 BOARDS = [
     ("harbour-light", "Harbour light", "Boats, bridges and weather over water.", [436947, 56906, 45294, 11122, 39799, 437853, 340871, 340869, 36937, 56683, 10945]),
     ("quiet-rooms", "Quiet rooms", "Interiors, lamplight and the things left on tables.", [437881, 437879, 459086, 437878, 437880, 10997, 343735, 437053]),
@@ -89,7 +91,7 @@ def main() -> None:
         data = save(im, pub / f"{i}.jpg", 1920, 76); save(im, pub / f"{i}-s.jpg", 480, 80)
         analysis = engine.analyze_images([data])
         swatches = sorted(engine.compose(analysis["clusters"], 7, "true"), key=lambda s: engine.color_info(s["hex"])["oklch"][0])
-        works.append({"id": str(i), "src": f"/works/{i}.jpg", "title": m["title"], "artist": m["artistDisplayName"], "date": m["objectDate"], "url": m["objectURL"], "focus": focus, "colors": [{"hex": s["hex"], "weight": round(s["weight"], 4)} for s in swatches]})
+        works.append({"id": str(i), "src": f"/works/{i}.jpg", "title": TITLES.get(i, m["title"]), "artist": m["artistDisplayName"], "date": m["objectDate"], "url": m["objectURL"], "focus": focus, "colors": [{"hex": s["hex"], "weight": round(s["weight"], 4)} for s in swatches]})
     for n, i in enumerate(TILES):
         save(image(meta(i, cache)["primaryImageSmall"], cache / f"{i}.jpg"), pub / f"tile-{n}.jpg", 420, 80)
     (ROOT / "frontend" / "src" / "home" / "works.json").write_text(json.dumps(works, indent=1, ensure_ascii=False), "utf8")

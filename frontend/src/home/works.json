@@ -166,5 +166,173 @@
     "weight": 0.3291
    }
   ]
+ },
+ {
+  "id": "45434",
+  "src": "/works/45434.jpg",
+  "title": "The Great Wave",
+  "artist": "Katsushika Hokusai",
+  "date": "ca. 1830–32",
+  "url": "https://www.metmuseum.org/art/collection/search/45434",
+  "focus": [
+   0.4,
+   0.45
+  ],
+  "colors": [
+   {
+    "hex": "#254262",
+    "weight": 0.1624
+   },
+   {
+    "hex": "#2f648c",
+    "weight": 0.1017
+   },
+   {
+    "hex": "#85847d",
+    "weight": 0.0746
+   },
+   {
+    "hex": "#8ea1a9",
+    "weight": 0.0816
+   },
+   {
+    "hex": "#c1b9a4",
+    "weight": 0.0686
+   },
+   {
+    "hex": "#d2e2d4",
+    "weight": 0.1453
+   },
+   {
+    "hex": "#f7f0db",
+    "weight": 0.3658
+   }
+  ]
+ },
+ {
+  "id": "435809",
+  "src": "/works/435809.jpg",
+  "title": "The Harvesters",
+  "artist": "Pieter Bruegel the Elder",
+  "date": "1565",
+  "url": "https://www.metmuseum.org/art/collection/search/435809",
+  "focus": [
+   0.5,
+   0.6
+  ],
+  "colors": [
+   {
+    "hex": "#1e1309",
+    "weight": 0.0987
+   },
+   {
+    "hex": "#483e27",
+    "weight": 0.115
+   },
+   {
+    "hex": "#804913",
+    "weight": 0.1499
+   },
+   {
+    "hex": "#69694f",
+    "weight": 0.097
+   },
+   {
+    "hex": "#9d8e7c",
+    "weight": 0.1145
+   },
+   {
+    "hex": "#c79248",
+    "weight": 0.2159
+   },
+   {
+    "hex": "#d3c1ac",
+    "weight": 0.2091
+   }
+  ]
+ },
+ {
+  "id": "437881",
+  "src": "/works/437881.jpg",
+  "title": "Young Woman with a Water Pitcher",
+  "artist": "Johannes Vermeer",
+  "date": "ca. 1662",
+  "url": "https://www.metmuseum.org/art/collection/search/437881",
+  "focus": [
+   0.5,
+   0.3
+  ],
+  "colors": [
+   {
+    "hex": "#0e1e31",
+    "weight": 0.1879
+   },
+   {
+    "hex": "#2d1717",
+    "weight": 0.1514
+   },
+   {
+    "hex": "#1e2a2d",
+    "weight": 0.127
+   },
+   {
+    "hex": "#632f25",
+    "weight": 0.0475
+   },
+   {
+    "hex": "#5d492e",
+    "weight": 0.1618
+   },
+   {
+    "hex": "#455963",
+    "weight": 0.0908
+   },
+   {
+    "hex": "#87806e",
+    "weight": 0.2335
+   }
+  ]
+ },
+ {
+  "id": "11417",
+  "src": "/works/11417.jpg",
+  "title": "Washington Crossing the Delaware",
+  "artist": "Emanuel Leutze",
+  "date": "1851",
+  "url": "https://www.metmuseum.org/art/collection/search/11417",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "colors": [
+   {
+    "hex": "#312923",
+    "weight": 0.2307
+   },
+   {
+    "hex": "#5b3f2d",
+    "weight": 0.1393
+   },
+   {
+    "hex": "#6a644c",
+    "weight": 0.2218
+   },
+   {
+    "hex": "#985d36",
+    "weight": 0.0337
+   },
+   {
+    "hex": "#828476",
+    "weight": 0.079
+   },
+   {
+    "hex": "#b4a387",
+    "weight": 0.1398
+   },
+   {
+    "hex": "#e0d1a6",
+    "weight": 0.1557
+   }
+  ]
  }
 ]

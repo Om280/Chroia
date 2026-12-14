@@ -100,12 +100,12 @@ const Count = ({ value, min, onChange }: { value: number; min: number; onChange:
 const ROW = 'scroll-thin flex snap-x snap-proximity gap-2 overflow-x-auto scroll-px-4 px-4 pb-3'
 function Option({ title, note, colors, current, onPick }: { title: string; note: string; colors: Color[]; current: boolean; onPick: (from: Element) => void }) {
   return (
-    <li className="min-w-[140px] flex-1 snap-start">
-      <button aria-pressed={current} onClick={(e) => onPick(e.currentTarget)} title={note} className="group/o block w-full text-left">
+    <li className="min-w-[210px] flex-1 snap-start">
+      <button aria-pressed={current} onClick={(e) => onPick(e.currentTarget)} className="group/o block w-full text-left">
         <span className="block overflow-hidden"><Strip colors={colors} className="h-11 origin-bottom transition-transform duration-200 ease-[cubic-bezier(.16,1,.3,1)] group-hover/o:scale-y-[1.18] group-active/o:scale-y-[.86]" /></span>
         <motion.span aria-hidden initial={false} animate={{ scaleX: current ? 1 : 0 }} transition={spring.snap} className="block h-[3px] origin-left bg-ink" />
         <span className="mt-1.5 flex items-center gap-1.5 whitespace-nowrap font-[560]"><span className="truncate">{title}</span>{current && <Icon name="check" size={13} />}</span>
-        <span className="line-clamp-2 pr-3 text-[13px] leading-[1.35] text-ink-2 max-sm:line-clamp-1">{note}</span>
+        <span className="block pr-3 text-[13px] leading-[1.35] text-ink-2">{note}</span>
       </button>
     </li>
   )

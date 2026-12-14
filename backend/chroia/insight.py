@@ -26,12 +26,13 @@ def report(colors: list[Color]) -> dict:
     return {**data, "why": _why(colors, data), "suggestions": _suggest(colors, data) if len(colors) > 1 else []}
 
 
-# why it works, or does not
+# why it works, or does not: each entry gives a measurement, then what it means for using the palette
 
 def _why(colors: list[Color], data: dict) -> list[dict]:
     names = [n.lower() for n in _names(colors)]
     lch = [x["oklch"] for x in data["colors"]]
-    out = [_why_hue(names, lch, data)]
+    total = sum(c.weight for c in colors)
+    out = [_why_hue(names, lch, [c.weight / total if total else 1 / len(colors) for c in colors])]
     if len(colors) > 1:
         out.append(_why_lightness(names, lch, data))
     out.append(_why_temperature(names, data))
@@ -41,26 +42,31 @@ def _why(colors: list[Color], data: dict) -> list[dict]:
     return out
 
 
-def _why_hue(names, lch, data) -> dict:
+def _why_hue(names, lch, weights) -> dict:
     hued = sorted((i for i, x in enumerate(lch) if x[1] >= CHROMATIC), key=lambda i: -lch[i][1])
     if not hued:
         return {"title": "Neutral by design", "body": f"The strongest chroma is {max(x[1] for x in lch):.2f}, so no hue dominates and "
-                                                      "lightness carries the structure."}
+                                                      "lightness carries the structure. Almost any accent colour will fit beside it."}
     if len(hued) == 1:
         i = hued[0]
         return {"title": "One colour speaks", "body": f"Only {names[i]} carries a clear hue, at {lch[i][2]:.0f}° and {lch[i][1]:.2f} chroma. "
-                                                      "The others leave it room."}
+                                                      "The others leave it room, so it draws the eye wherever you put it."}
     pairs = [(abs(turn(lch[a][2], lch[b][2])), a, b) for a, b in combinations(hued, 2)]
     gap, a, b = max(pairs)
     if gap <= 45:
         return {"title": "Closely related hues", "body": f"All {len(hued)} chromatic colours sit within {gap:.0f}° of hue, "
-                                                         f"from {names[a]} at {lch[a][2]:.0f}° to {names[b]} at {lch[b][2]:.0f}°."}
-    fit = data["harmony"]
-    scheme = f" The nearest scheme is {fit['scheme']}, missed by {fit['deviation']:.0f}° on average." if fit["scheme"] != "neutral" else ""
+                                                         f"between {names[a]} and {names[b]}. They read as one family, so use "
+                                                         "lightness to tell them apart."}
+    big, small = sorted((a, b), key=lambda i: -weights[i])
+    if weights[big] >= 1.5 * weights[small]:
+        balance = f"{names[big].capitalize()} takes {weights[big]:.0%} of the area and {names[small]} {weights[small]:.0%}, so "
+        balance += f"{names[small]} works as the accent." if small == a else f"{names[big]} carries the pair and {names[small]} supports it."  # a has the stronger chroma
+    else:
+        balance = f"They take similar areas, {weights[big]:.0%} and {weights[small]:.0%}, so shrink one if the pair feels too lively."
     if gap >= 150:
-        return {"title": "Opposites that answer", "body": f"{names[a].capitalize()} and {names[b]} sit {gap:.0f}° apart, close to the 180° of true "
-                                                          f"complements, so each makes the other look stronger.{scheme}"}
-    return {"title": "Hue spread", "body": f"The widest hue gap is {gap:.0f}°, between {names[a]} and {names[b]}.{scheme}"}
+        return {"title": "Opposites that answer", "body": f"{names[a].capitalize()} and {names[b]} sit {gap:.0f}° apart, nearly opposite on the colour "
+                                                          f"wheel, so each makes the other look stronger. {balance}"}
+    return {"title": "Hue spread", "body": f"The widest hue gap is {gap:.0f}°, between {names[a]} and {names[b]}: clearly different, but not opposites. {balance}"}
 
 
 def _why_lightness(names, lch, data) -> dict:
@@ -69,11 +75,13 @@ def _why_lightness(names, lch, data) -> dict:
     span = data["lightness_range"] * 100
     steps = [(lch[b][0] - lch[a][0], a, b) for a, b in zip(order, order[1:])]
     widest = max(steps)
-    body = f"Lightness runs from {names[low]} at {lch[low][0] * 100:.0f} to {names[high]} at {lch[high][0] * 100:.0f}, a range of {span:.0f}."
+    body = f"Lightness runs from {names[low]} at {lch[low][0] * 100:.0f} to {names[high]} at {lch[high][0] * 100:.0f}, a range of {span:.0f} out of 100."
     if span < 35:
-        return {"title": "Narrow in lightness", "body": body + " In greyscale these would nearly merge."}
+        return {"title": "Narrow in lightness", "body": body + " In greyscale these would nearly merge, so a darker or lighter colour would help."}
     if len(order) > 2 and widest[0] * 100 > 35:
         body += f" The largest step, {widest[0] * 100:.0f}, separates {names[widest[1]]} from {names[widest[2]]}."
+    elif len(order) > 2:
+        body += " The colours between them give you steps for panels and borders."
     return {"title": "Clear light and dark", "body": body}
 
 
@@ -83,12 +91,14 @@ def _why_temperature(names, data) -> dict:
     overall = data["temperature"]
     if temps[warm] > .25 and temps[cool] < -.25:
         return {"title": "Warm against cool", "body": f"{names[warm].capitalize()} is the warmest at {temps[warm]:+.2f} and {names[cool]} the coolest at "
-                                                      f"{temps[cool]:+.2f}. Weighted by area the palette lands at {overall:+.2f}."}
+                                                      f"{temps[cool]:+.2f}, on a scale from -1 to +1. Warm colours tend to come forward and cool ones sit back, which gives depth."}
     if abs(overall) < .12:
-        return {"title": "Even temperature", "body": f"Overall temperature is {overall:+.2f} on a scale from -1 cool to +1 warm, close to neutral."}
+        return {"title": "Even temperature", "body": f"Overall temperature is {overall:+.2f} on a scale from -1 cool to +1 warm, close to neutral. "
+                                                      "It can sit beside warm or cool photographs without clashing."}
     side = "warm" if overall > 0 else "cool"
-    return {"title": f"Consistently {side}", "body": f"Weighted by area, temperature is {overall:+.2f} on a scale from -1 cool to +1 warm, "
-                                                     f"with {names[warm if overall > 0 else cool]} furthest along."}
+    return {"title": f"Leans {side}", "body": f"Weighted by area, temperature is {overall:+.2f} on a scale from -1 cool to +1 warm, "
+                                                     f"with {names[warm if overall > 0 else cool]} furthest along. "
+                                                f"The overall mood is {'close and inviting' if overall > 0 else 'calm and fresh'}."}
 
 
 def _why_chroma(names, lch) -> dict:
@@ -97,21 +107,28 @@ def _why_chroma(names, lch) -> dict:
     loud = [i for i in order if lch[i][1] > .13]
     if len(loud) >= 3 and len(loud) > len(lch) / 2:
         return {"title": "Many strong voices", "body": f"{len(loud)} of {len(lch)} colours exceed 0.13 chroma, led by {names[top]} at {lch[top][1]:.2f}, "
-                                                       "so they compete for attention."}
+                                                       "so they compete for attention. Let one lead and keep the others small."}
     if len(order) > 1 and lch[top][1] > .06 and lch[top][1] > 1.5 * lch[order[1]][1]:
         return {"title": "One clear hero", "body": f"{names[top].capitalize()} has {lch[top][1]:.2f} chroma, {lch[top][1] / max(lch[order[1]][1], .005):.1f} times "
-                                                   f"the next strongest, {names[order[1]]}."}
+                                                   f"the next strongest, {names[order[1]]}. Save it for what people should notice first."}
     mean = sum(x[1] for x in lch) / len(lch)
-    return {"title": "Controlled chroma", "body": f"Chroma averages {mean:.2f} and peaks at {lch[top][1]:.2f} in {names[top]}."}
+    body = f"Chroma, or colour strength, averages {mean:.2f} and peaks at {lch[top][1]:.2f} in {names[top]}."
+    if lch[top][1] < CHROMATIC:
+        return {"title": "Controlled chroma", "body": body + " Use size and contrast for emphasis."}
+    if len(order) > 1 and lch[top][1] > .13:
+        return {"title": "Shared emphasis", "body": body + f" {names[order[1]].capitalize()} is nearly as strong, so choose which of them leads."}
+    return {"title": "Controlled chroma", "body": body + f" Nothing shouts, so even a little {names[top]} will stand out."}
 
 
 def _why_separation(names, data) -> dict:
     near = min(data["pairs"], key=lambda p: p["delta_e"])
     read = max(data["pairs"], key=lambda p: p["contrast"])
-    level = "passes AA for body text" if read["contrast"] >= 4.5 else "suits large text only" if read["contrast"] >= 3 else "is too low for text"
+    level = "enough for body text" if read["contrast"] >= 4.5 else "enough for large text only"
+    best = f"{names[read['a']]} with {names[read['b']]}"
+    text = (f"For text, pair {best}: {read['contrast']:.1f}:1 is the strongest contrast here and {level}." if read["contrast"] >= 3
+            else f"Even the strongest contrast, {best} at {read['contrast']:.1f}:1, is too low for text, so add a darker or lighter colour.")
     title = "Easy to tell apart" if near["delta_e"] >= 10 else "Two colours nearly match"
-    return {"title": title, "body": f"The closest pair, {names[near['a']]} and {names[near['b']]}, differs by {near['delta_e']:.1f} ΔE. The strongest contrast, "
-                                    f"{names[read['a']]} with {names[read['b']]}, is {read['contrast']:.1f}:1 and {level}."}
+    return {"title": title, "body": f"The closest pair, {names[near['a']]} and {names[near['b']]}, differs by {near['delta_e']:.1f} ΔE. {text}"}
 
 
 # suggestions
